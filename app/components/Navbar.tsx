@@ -2,6 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { Playwrite_FR_Trad } from "next/font/google";
+
+const signatureFont = Playwrite_FR_Trad({
+  weight: "400",
+  display: "swap",
+});
 
 const links = [
   { href: "/", label: "Home" },
@@ -33,11 +39,14 @@ export default function Navbar() {
       <div className="relative mx-auto flex max-w-5xl items-center justify-center px-6 py-4">
         <Link
           href="/"
-          className={`absolute left-6 top-1/2 -translate-y-1/2 font-semibold transition-colors md:mr-10 md:static md:translate-y-0 ${
-            isScrolled ? "text-white" : "text-ink"
-          }`}
+          aria-label="Emmanuel Alawode - Home"
+          className={`${signatureFont.className}
+            absolute left-6 top-1/2 -translate-y-1/2
+            text-xl transition-colors duration-300
+            md:static md:mr-10 md:translate-y-0 md:text-2xl
+            ${isScrolled ? "text-white" : "text-black"}`}
         >
-          <img src="logo.png" alt="Logo" className="h-10 w-auto" />
+          Emmanuel<span className="text-blue-500">A.</span>
         </Link>
         <div
           className={`hidden items-center gap-8 text-sm transition-colors md:flex ${
