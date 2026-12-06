@@ -10,24 +10,24 @@ const DARK_RED = "#5C0A0A"
 
 const SLIDES = [
   {
-    image: "https://images.unsplash.com/photo-1557701472-b7ea9af8aa9a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1920",
-    label: "Creative Vision",
-    sub: "Bringing ideas to life through design",
+    image: "public/images/hero/hero-1.jpg",
+    label: "Business to Digital",
+    sub: "Transforming business challenges into digital experiences",
   },
   {
-    image: "https://images.unsplash.com/photo-1532171875345-9712d9d4f65a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1920",
-    label: "Bold Craft",
-    sub: "Precision meets artistry in every project",
+    image: "public/images/hero/hero-2.jpg",
+    label: "Clarity in Data",
+    sub: "Business analysis and data analytics that drive decisions",
   },
   {
-    image: "https://images.unsplash.com/photo-1472803828399-39d4ac53c6e5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1920",
-    label: "Built to Last",
-    sub: "Structure, depth and enduring quality",
+    image: "public/images/hero/hero-3.jpg",
+    label: "Built to Scale",
+    sub: "Data pipelines and cloud architecture designed to grow",
   },
   {
-    image: "https://images.unsplash.com/photo-1526289034009-0240ddb68ce3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1920",
-    label: "Dark Precision",
-    sub: "Where architecture meets aesthetic mastery",
+    image: "public/images/hero/hero-4.jpg",
+    label: "Business Meets IT",
+    sub: "Aligning technology with what the business needs",
   },
 ]
 
