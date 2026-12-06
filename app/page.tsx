@@ -3,7 +3,14 @@ import Hero from "./components/Hero";
 import ProjectCard from "./components/ProjectCard";
 import { projects } from "./data/projects";
 
-const featuredProjects = [...projects].sort(() => 0.5 - Math.random()).slice(0, 3);
+const featuredProjects = projects
+  .filter((project) => project.featured === true)
+  .sort(
+    (a, b) =>
+      (a.featuredorder ?? 999) -
+      (b.featuredorder ?? 999)
+  )
+  .slice(0, 4);
 
 export default function Home() {
   return (

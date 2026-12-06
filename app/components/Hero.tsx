@@ -2,31 +2,31 @@
 import { useState, useEffect, useCallback } from "react"
 
 const BG = "#080604"
-const CRIMSON = "#9B1C1C"
+const CRIMSON = "#4169E1"/*"#9B1C1C"*/
 const GOLD = "#B8860B"
 const GOLD_LIGHT = "#D4A843"
 const CREAM = "#D9C9A8"
-const DARK_RED = "#5C0A0A"
+const DARK_RED = "#4169E1"/*"#5C0A0A"*/
 
 const SLIDES = [
   {
-    image: "public/images/hero/hero-1.jpg",
+    image: "/images/hero/hero-1.jpg",
     label: "Business to Digital",
     sub: "Transforming business challenges into digital experiences",
   },
   {
-    image: "public/images/hero/hero-2.jpg",
+    image: "/images/hero/hero-2.jpg",
     label: "Clarity in Data",
     sub: "Business analysis and data analytics that drive decisions",
   },
   {
-    image: "public/images/hero/hero-3.jpg",
+    image: "/images/hero/hero-3.jpg",
     label: "Built to Scale",
     sub: "Data pipelines and cloud architecture designed to grow",
   },
   {
-    image: "public/images/hero/hero-4.jpg",
-    label: "Business Meets IT",
+    image: "/images/hero/hero-4.jpg",
+    label: "Business Meets I.T",
     sub: "Aligning technology with what the business needs",
   },
 ]
@@ -58,9 +58,9 @@ export default function Hero() {
   }, [next])
 
   return (
-    <div style={{ background: BG, minHeight: "70vh", fontFamily: "'Cinzel', serif", overflow: "hidden" }}>
+    <div style={{ background: BG, minHeight: "80vh", fontFamily: "'Cinzel', serif", overflow: "hidden" }}>
       {/* Hero carousel */}
-      <div style={{ position: "relative", width: "100%", height: "70vh", overflow: "hidden" }}>
+      <div style={{ position: "relative", width: "100%", height: "80vh", overflow: "hidden" }}>
 
         {/* Slides */}
         {SLIDES.map((slide, i) => {
@@ -177,7 +177,7 @@ export default function Hero() {
         <button
           onClick={next}
           style={{
-            position: "absolute", right: "24px", top: "80%", transform: "translateY(-50%)",
+            position: "absolute", right: "30px", top: "80%", transform: "translateY(-50%)",
             zIndex: 5, background: "rgba(8,6,4,0.5)", border: `1px solid ${GOLD}44`,
             color: GOLD_LIGHT, width: "48px", height: "48px", borderRadius: "2px",
             cursor: "pointer", fontSize: "20px", display: "flex", alignItems: "center", justifyContent: "center",
