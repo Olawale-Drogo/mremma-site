@@ -40,7 +40,16 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# AI coding assistant configurations
+.agents/
+.claude/
+.windsurf/
+skills-lock.json
+
+
 #others
 AGENTS.md
 CLAUDE.md
 .qodo
+
+/app/generated/prisma

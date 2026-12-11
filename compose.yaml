@@ -3,12 +3,24 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+
     image: mremma-portfolio:local
     container_name: mremma-portfolio
+
     ports:
       - "3000:3000"
+
     environment:
       NODE_ENV: production
       PORT: "3000"
       HOSTNAME: "0.0.0.0"
+      DATABASE_URL: ${DOCKER_DATABASE_URL}
+
+    networks:
+      - mremma-network
+
     restart: unless-stopped
+
+networks:
+  mremma-network:
+    external: true
