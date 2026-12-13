@@ -1,18 +1,21 @@
+import Link from "next/link";
+import { connection } from "next/server";
 import Footer from "./components/Footer";
 import Hero from "./components/Hero";
 import ProjectCard from "./components/ProjectCard";
-import { projects } from "./data/projects";
+import { getPrismaClient } from "../lib/prisma";
 
-const featuredProjects = projects
-  .filter((project) => project.featured === true)
-  .sort(
-    (a, b) =>
-      (a.featuredorder ?? 999) -
-      (b.featuredorder ?? 999)
-  )
-  .slice(0, 4);
+export default async function Home() {
+  await connection();
+  const featuredProjects = await getPrismaClient().project.findMany({
+    where: { published: true, featured: true },
+    orderBy: [
+      { featuredOrder: "asc" },
+      { createdAt: "desc" },
+    ],
+    take: 4,
+  });
 
-export default function Home() {
   return (
     <>
       <Hero />
@@ -27,16 +30,23 @@ export default function Home() {
 
           <div className="grid gap-4 md:grid-cols-2">
             {featuredProjects.map((project, index) => (
-              <div key={project.title} className={index === featuredProjects.length - 1 ? "md:col-span-2" : ""}>
-                <ProjectCard {...project} />
+              <div key={project.id} className={index === featuredProjects.length - 1 ? "md:col-span-2" : ""}>
+                <ProjectCard
+                  title={project.title}
+                  description={project.description}
+                  tags={project.tags}
+                  image={project.image}
+                />
               </div>
             ))}
 
             <div className=" md:col-span-2 flex justify-center">
-              
-              <button className="inline-block rounded-full bg-[var(--accent)] px-6 py-3 text-white hover:bg-[var(--accent-strong)]">
+              <Link
+                href="/projects"
+                className="inline-block rounded-full bg-[var(--accent)] px-6 py-3 text-white hover:bg-[var(--accent-strong)]"
+              >
                 View All Projects
-              </button>
+              </Link>
             </div>
           </div>
         </div>

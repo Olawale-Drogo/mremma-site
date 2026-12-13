@@ -4,15 +4,19 @@ type ProjectCardProps = {
   title: string;
   description: string;
   tags: string[];
-  image: string;
+  image: string | null;
 };
 
 export default function ProjectCard({ title, description, tags, image }: ProjectCardProps) {
+  const backgroundImage = image
+    ? `linear-gradient(rgba(0,0,0,0.58), rgba(0,0,0,0.72)), url(${JSON.stringify(image)})`
+    : "linear-gradient(rgba(0,0,0,0.58), rgba(0,0,0,0.72))";
+
   return (
     <article
       className="group relative min-h-[500px] overflow-hidden rounded-[28px] border border-white/10 bg-[var(--surface-strong)] text-white shadow-[0_18px_45px_rgba(0,0,0,0.18)] transition-transform duration-300 hover:-translate-y-1 sm:min-h-[560px]"
       style={{
-        backgroundImage: `linear-gradient(rgba(0,0,0,0.58), rgba(0,0,0,0.72)), url(${image})`,
+        backgroundImage,
         backgroundPosition: "center",
         backgroundSize: "cover",
       }}

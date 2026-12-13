@@ -2,11 +2,18 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Run with Docker
 
-Docker Compose reads `DATABASE_URL` from the project-root `.env` file. Point it at a PostgreSQL server reachable from the `mremma-network` Docker network; this network is declared external in `compose.yaml` and must already exist.
+If you do not already have a project-root `.env`, copy `.env.example` to `.env`. Otherwise, keep your existing `DATABASE_URL` and add the three `ADMIN_*` values below. The database must be reachable from the `mremma-network` Docker network, which is declared external in `compose.yaml` and must already exist.
 
 ```env
 DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/DATABASE?schema=public
+ADMIN_USERNAME=your-admin-username
+ADMIN_PASSWORD=use-a-long-random-password
+ADMIN_SESSION_SECRET=use-at-least-32-random-characters
 ```
+
+The dashboard at `/admin` requires these admin credentials. The password must be at least 12 characters and the session secret at least 32 characters. Keep `.env` private and do not commit it.
+
+Generate a session secret with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`.
 
 Build and start the app with:
 
@@ -14,7 +21,7 @@ Build and start the app with:
 docker compose up --build -d
 ```
 
-Prisma Client is generated during the build. The database connection is only required when the API handles a request, not while building the image.
+Prisma Client is generated during the build. The database connection is only required when a page or API handles a request, not while building the image. Projects are stored in PostgreSQL; only published projects appear on `/projects`, and featured published projects appear on the home page.
 
 ## Getting Started
 
