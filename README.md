@@ -1,5 +1,21 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Run with Docker
+
+Docker Compose reads `DATABASE_URL` from the project-root `.env` file. Point it at a PostgreSQL server reachable from the `mremma-network` Docker network; this network is declared external in `compose.yaml` and must already exist.
+
+```env
+DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/DATABASE?schema=public
+```
+
+Build and start the app with:
+
+```bash
+docker compose up --build -d
+```
+
+Prisma Client is generated during the build. The database connection is only required when the API handles a request, not while building the image.
+
 ## Getting Started
 
 First, run the development server:
